@@ -1,0 +1,102 @@
+/* A single set of controls for the route, calendar, and unfinished work. */
+.journeyHalls{border-top:1px solid var(--line);color:#355eb0;font-size:.87rem}
+.journeyHalls summary{padding:12px 16px;cursor:pointer;line-height:1.5}
+.journeyHalls .hallLinks{padding:0 16px 14px}
+.journeyHalls button,.emptyRoute .link{min-height:40px}
+.emptyRoute .journeyHalls{margin:6px -16px -14px;border-top:none}
+#routeTitle .titleRow{margin-bottom:12px}
+.journeyBar,.journeyModes,.journeySummary,#journeyShortcuts,.journeyNotes,.journeyTimeTools,.journeyActions,.journeyTags{display:flex;align-items:center}
+.journeyBar{justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px}
+.journeyModes{gap:4px;padding:3px;border:1px solid var(--line);background:white;border-radius:12px}
+.journeyModes button{min-height:36px;padding:0 20px;color:var(--ink);font-size:.92rem;font-weight:600;border-radius:9px}
+.journeyModes button:hover{background:var(--muted)}
+.journeyModes button[aria-pressed=true]{color:#174fce;background:#e6efff}
+.journeySummary{font-size:.875rem;line-height:1.5;color:var(--ink);gap:5px 17px;flex-wrap:wrap}
+.journeySummary b{color:var(--dark);font-variant-numeric:tabular-nums}
+#journeyShortcuts{gap:10px;margin-bottom:12px}
+#journeyShortcuts:empty{display:none}
+.journeyJump{flex:1;min-width:0;text-align:left;gap:9px;background:#edf4ff;color:#174cb9;padding:9px 12px;border-radius:10px;font-size:.91rem;line-height:1.5}
+.journeyJump[data-act="journeyEvent"]{background:#fff3df;color:#8c4909}
+.journeyJump span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.journeyJump b{flex:none}
+.journeyJump svg{width:17px;height:17px}
+.journeyJump:hover{box-shadow:inset 0 0 0 1px currentColor}
+.journeyNotes{gap:0 18px;flex-wrap:wrap;margin:-6px 0 7px}
+.journeyNotes .link{font-size:.85rem;gap:2px}
+.journeyNotes svg,.routeEdit svg{width:15px;height:15px}
+#journey .routeBoard{--boardHeight:clamp(435px,calc(100dvh - var(--head) - 167px),920px)}
+#journey:has(#journeyShortcuts:not(:empty)) .routeBoard{--boardHeight:clamp(435px,calc(100dvh - var(--head) - 220px),920px)}
+#journey .journeyPlain #routeList{max-height:none;overflow:visible}
+.journeyPlain{max-width:995px;margin:auto}
+#routeMapFoot .routeCurrent{margin-right:auto}
+#routeMapFoot .journeyTasks{flex:none}
+.journeyGroup{padding:10px 16px;background:var(--muted);border-block:1px solid var(--line);color:#536889;font-size:.83rem;font-weight:600}
+.routeHeader+.journeyGroup{border-top:none}
+.journeyTags{margin-top:4px;gap:4px;flex-wrap:wrap}
+.routeStop .journeyWork{color:#385172}
+.routeStop.hasWork .journeyWork,.routeStop.hasWork .tick{color:#96510b}
+.routeStop.hasWork:not([aria-current]) .routeStep span{background:#ac570a}
+.routeStop.unplaced:not([aria-current]):not(.visited):not(.hasWork) .routeStep span,.routePin.unplaced:not(.active):not(.visited){background:#61779a}
+.routeStop.unplaced .routeStep:before{display:none}
+#journey .routePriority{display:flex;align-items:flex-end;flex-direction:column;gap:3px}
+#journey .routeEdit{font-size:.82rem;gap:4px;min-height:32px;padding:0 5px}
+#journey .routeControls{flex-wrap:wrap}
+#journey .routeControls .link{min-height:36px;font-size:.84rem}
+#journey .routeHeader .link{min-height:32px}
+.journeyTasks,.journeyDone{min-height:36px;font-weight:600;font-size:.86rem;border-radius:9px;white-space:nowrap}
+.journeyTasks{color:#154fbf;padding:0 14px;background:#e6efff;flex:none}
+.journeyTasks:hover,.journeyTasks:focus-visible{color:#fff;background:var(--blue)}
+.journeyDone{color:#1754cc;padding:0 12px;gap:6px;border:1px solid #c1d6f9}
+.journeyDone svg{height:17px;width:17px}
+.eventDone .journeyDone{color:#12775d;background:#edfaf4;border-color:transparent}
+.journeyTimeTools{margin:-3px 0 11px;gap:4px 16px;flex-wrap:wrap}
+.journeyTimeTools small{margin-right:auto}
+.journeyEvent{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:8px 15px;padding:17px 20px;scroll-margin-block:calc(var(--head) + 15px) 90px}
+.journeyEvent+.journeyEvent{border-top:1px solid var(--line)}
+.journeyEvent:focus{background:#f4f8ff;outline:0;box-shadow:inset 3px 0 var(--blue)}
+.journeyDescription{display:grid;text-align:left;justify-content:stretch;gap:4px;font-size:.93rem;overflow-wrap:anywhere}
+.journeyDescription:hover strong,.journeyTime{color:var(--blue)}
+.journeyDescription span{font-size:.86rem;color:var(--ink)}
+.journeyTime{font-variant-numeric:tabular-nums;font-weight:700;align-self:start;line-height:1.5}
+.eventDone .journeyDescription,.eventDone .journeyTime{color:var(--dim)}
+.journeyActions{gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.journeyActions .pick{font-size:.86rem}
+#journey .routeBoard .journeyEvent{grid-template-columns:48px minmax(0,1fr);gap:8px;padding:14px}
+#journey .routeBoard .journeyActions{grid-column:1/-1}
+@media(max-width:820px){
+  #journey .routeBoard{--mapHeight:clamp(154px,27dvh,300px)}
+  #journey .routeControls .tick,#journey .journeyTasks,#journey .journeyDone,#journey .routeEdit{min-height:38px}
+  .journeyBar,.journeySummary{gap:7px 12px}
+  .journeySummary{font-size:.83rem}
+  .journeyModes button{padding:0 14px}
+  .journeyJump{font-size:.85rem;padding:9px;gap:6px}
+  .journeyEvent{grid-template-columns:49px minmax(0,1fr);gap:9px;padding:15px}
+  .journeyActions{grid-column:1/-1}
+}
+@media(max-width:660px){
+  #routeTitle .titleRow{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:10px}
+  #routeTitle .daytabs{width:100%}
+  .journeyBar,.journeySummary,.journeyModes{width:100%}
+  .journeyBar{margin-bottom:9px}
+  .journeySummary{justify-content:space-between;gap:4px 6px;font-size:.78rem}
+  .journeyModes button{flex:1;padding:0}
+  #journeyShortcuts{flex-direction:column;align-items:stretch;gap:5px;margin-bottom:9px}
+  .journeyJump{flex:auto;min-height:38px}
+  .journeyTimeTools small{width:100%}
+  .journeyNotes{margin-top:-3px;gap:0 10px}
+  .journeyNotes .link{min-height:36px;font-size:.81rem}
+  .journeyGroup{padding:9px 13px}
+  .journeyTasks{padding-inline:12px}
+  .journeyActions .pick{height:38px}
+  #routeMapFoot{gap:6px}
+  #routeMapFoot .routeCurrent{gap:6px}
+}
+@media(max-width:365px){
+  .journeySummary{font-size:.73rem}
+  .journeyTasks{padding-inline:9px}
+  .journeyNotes{gap:0 6px}
+  .journeyNotes .link{font-size:.76rem}
+  .journeyEvent{padding:12px}
+  .journeyActions{gap:6px}
+  #routeMapFoot .routeNext{gap:4px}
+}
